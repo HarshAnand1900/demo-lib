@@ -13,7 +13,7 @@ jobs:
           inbox-agent: '1648'
           min-severity: medium
           max-fee-ccd: '100'
-          dry-run: 'true'
+          dry-run: 'false'
           account: ${{ secrets.CONCORDIUM_ACCOUNT }}
           account-key: ${{ secrets.CONCORDIUM_ACCOUNT_KEY }}
           badge: ${{ secrets.AGENT_BADGE }}

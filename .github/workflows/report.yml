@@ -1,0 +1,19 @@
+name: scan and report
+on: workflow_dispatch
+jobs:
+  scan-and-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run semgrep scan --config auto --sarif --output semgrep.sarif scanner-demo || true
+      - uses: HarshAnand1900/accountable-report-inbox@main
+        with:
+          sarif: semgrep.sarif
+          project-id: demo
+          inbox-agent: '1648'
+          min-severity: medium
+          max-fee-ccd: '100'
+          dry-run: 'true'
+          account: ${{ secrets.CONCORDIUM_ACCOUNT }}
+          account-key: ${{ secrets.CONCORDIUM_ACCOUNT_KEY }}
+          badge: ${{ secrets.AGENT_BADGE }}
